@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../../../config/db.php";
+
 
 $sql = "SELECT * FROM students";
 $data = mysqli_query($conn, $sql);

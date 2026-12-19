@@ -1,6 +1,7 @@
 
 <?php
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../../../config/db.php";
+
 
 // HTML Security Function
 function leave_h($value) {

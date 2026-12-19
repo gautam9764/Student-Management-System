@@ -1,7 +1,8 @@
 
 <?php
 
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../../../config/db.php";
+
 
 // Search
 $search = trim($_GET['search'] ?? '');

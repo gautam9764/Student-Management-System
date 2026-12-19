@@ -1,6 +1,7 @@
 
 <?php
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../../../config/db.php";
+
 
 // Fetch all notices
 $sql = "SELECT * FROM notice ORDER BY id DESC";

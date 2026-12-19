@@ -1,7 +1,8 @@
 
 <?php
 
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../../../config/db.php";
+
 
 // Selected Date
 $show_date = $_GET['date'] ?? date('Y-m-d');

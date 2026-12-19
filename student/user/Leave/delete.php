@@ -1,7 +1,8 @@
 
 <?php
 
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../../../config/db.php";
+
 
 $id = (int)($_GET['id'] ?? 0);
 $student_id = (int)($_GET['student_id'] ?? 0);
