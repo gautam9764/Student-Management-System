@@ -1,0 +1,159 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Admin Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  </head>
+
+  <body class="min-h-screen bg-[#f3f6fb] flex flex-col md:flex-row">
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 md:min-h-screen bg-[#18243a] p-4 flex flex-col gap-3 shrink-0">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 flex items-center justify-center text-lg font-bold bg-white rounded-lg">
+          S
+        </div>
+
+        <h1 class="text-white text-lg font-semibold">
+          Student System
+        </h1>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <a href="./Home/index.php" class="p-3 text-white bg-[#293852] rounded-lg hover:bg-[#354765] transition">
+        Home
+      </a>
+
+      <a href="./Homework/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Homework
+      </a>
+
+      <a href="./Attendance/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Attendance
+      </a>
+
+      <a href="./Time-Table/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Time Table
+      </a>
+
+      <a href="./Exam/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Exam
+      </a>
+
+      <a href="./Fees/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Fees
+      </a>
+
+      <a href="./Notice/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Notice
+      </a>
+
+      <a href="./Student/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Student
+      </a>
+
+      <a href="./Leave/index.php" class="p-3 text-white rounded-lg hover:bg-[#293852] transition">
+        Leave
+      </a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Header -->
+      <header class="w-full min-h-16 px-4 sm:px-6 bg-white shadow-sm flex flex-wrap justify-between items-center gap-3">
+
+        <h1 class="text-lg sm:text-xl font-semibold text-[#18243a]">
+          Admin Portal
+        </h1>
+
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-[#18243a] text-white flex items-center justify-center font-semibold">
+            G
+          </div>
+
+          <h2 class="text-sm sm:text-base font-medium">
+            Gohil Gautam
+          </h2>
+        </div>
+
+      </header>
+
+      <!-- Dashboard Cards -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+        <h2 class="text-xl font-semibold text-[#18243a] mb-6">
+          Dashboard
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+
+          <a href="./Home/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Home</h3>
+            <p class="text-sm text-gray-500 mt-2">Dashboard Overview</p>
+          </a>
+
+          <a href="./Homework/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Homework</h3>
+            <p class="text-sm text-gray-500 mt-2">Manage Homework</p>
+          </a>
+
+          <a href="./Attendance/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Attendance</h3>
+            <p class="text-sm text-gray-500 mt-2">Student Attendance</p>
+          </a>
+
+          <a href="./Time-Table/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Time Table</h3>
+            <p class="text-sm text-gray-500 mt-2">Manage Time Table</p>
+          </a>
+
+          <a href="./Exam/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Exam</h3>
+            <p class="text-sm text-gray-500 mt-2">Exam Schedule</p>
+          </a>
+
+          <a href="./Fees/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Fees</h3>
+            <p class="text-sm text-gray-500 mt-2">Manage Fees</p>
+          </a>
+
+          <a href="./Notice/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Notice</h3>
+            <p class="text-sm text-gray-500 mt-2">Latest Notices</p>
+          </a>
+
+          <a href="./Student/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Student</h3>
+            <p class="text-sm text-gray-500 mt-2">Manage Students</p>
+          </a>
+
+          <a href="./Leave/index.php" class="min-h-28 p-5 bg-white rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <h3 class="text-lg font-semibold">Leave</h3>
+            <p class="text-sm text-gray-500 mt-2">Leave Applications</p>
+          </a>
+
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="w-full p-4 bg-white border-t border-gray-200 text-center">
+        <p class="text-sm text-gray-500">
+          © 2026 Student Management System | Gohil Gautam
+        </p>
+      </footer>
+
+    </div>
+
+  </body>
+</html>

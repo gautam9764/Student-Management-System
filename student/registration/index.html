@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-[#111827] flex justify-center items-center p-5">
+
+    <div class="w-full max-w-3xl bg-white rounded-2xl shadow-2xl p-6 sm:p-10">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+
+            <h1 class="text-3xl font-bold text-gray-900">
+                Student Registration
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Fill in your details to register as a student.
+            </p>
+
+        </div>
+
+        <!-- Registration Form -->
+        <form action="insert.php" method="POST"
+              onsubmit="return message()"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+            <!-- Full Name -->
+            <div>
+                <label for="name" class="block font-semibold text-sm mb-2 text-gray-700">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    maxlength="100"
+                    required
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label for="email" class="block font-semibold text-sm mb-2 text-gray-700">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    maxlength="100"
+                    required
+                    autocomplete="email"
+                    placeholder="example@gmail.com"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+
+            <!-- Phone -->
+            <div>
+                <label for="phone" class="block font-semibold text-sm mb-2 text-gray-700">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    maxlength="15"
+                    required
+                    autocomplete="tel"
+                    placeholder="Enter phone number"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+
+            <!-- Gender -->
+            <div>
+                <label for="gender" class="block font-semibold text-sm mb-2 text-gray-700">
+                    Gender
+                </label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                    required
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+
+                </select>
+            </div>
+
+            <!-- Course -->
+            <div>
+                <label for="course" class="block font-semibold text-sm mb-2 text-gray-700">
+                    Course
+                </label>
+
+                <input
+                    type="text"
+                    id="course"
+                    name="course"
+                    maxlength="100"
+                    required
+                    placeholder="Enter your course"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+
+            <!-- City -->
+            <div>
+                <label for="city" class="block font-semibold text-sm mb-2 text-gray-700">
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    maxlength="100"
+                    required
+                    placeholder="Enter your city"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+
+            <!-- Address -->
+            <div class="sm:col-span-2">
+
+                <label for="address" class="block font-semibold text-sm mb-2 text-gray-700">
+                    Address
+                </label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    rows="4"
+                    required
+                    placeholder="Enter your complete address"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 resize-none"></textarea>
+
+            </div>
+
+            <!-- Submit Button -->
+            <div class="sm:col-span-2">
+
+                <button
+                    type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg shadow-blue-200">
+
+                    Register Student →
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="text-center text-sm text-gray-400 mt-6">
+            Student Management System
+        </p>
+
+    </div>
+
+    <!-- JavaScript Confirmation -->
+    <script>
+
+        function message() {
+
+            return confirm("Are you sure you want to register this student?");
+
+        }
+
+    </script>
+
+</body>
+</html>
