@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 15, 2026 at 03:56 PM
+-- Generation Time: Dec 20, 2026 at 04:27 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -87,6 +87,55 @@ CREATE TABLE `exam` (
 
 INSERT INTO `exam` (`id`, `subject`, `exam_date`, `exam_time`, `created_at`) VALUES
 (1, 'php', '2026-12-24', '02:44:00', '2026-12-14 16:09:06');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `fees`
+--
+
+CREATE TABLE `fees` (
+  `id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `total_fees` decimal(10,2) NOT NULL,
+  `paid_amount` decimal(10,2) DEFAULT 0.00,
+  `pending_amount` decimal(10,2) NOT NULL,
+  `status` enum('Pending','Partial','Paid') DEFAULT 'Pending',
+  `due_date` date DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `fees`
+--
+
+INSERT INTO `fees` (`id`, `student_id`, `total_fees`, `paid_amount`, `pending_amount`, `status`, `due_date`, `created_at`) VALUES
+(2, 6, 22.00, 2.00, 20.00, 'Partial', '2026-12-19', '2026-12-19 13:28:59'),
+(3, 7, 10000.00, 200.00, 9800.00, 'Partial', '2026-12-19', '2026-12-19 13:37:34');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `fee_payments`
+--
+
+CREATE TABLE `fee_payments` (
+  `id` int(11) NOT NULL,
+  `fee_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `payment_method` enum('Cash','UPI','Bank Transfer','Card') DEFAULT 'Cash',
+  `transaction_id` varchar(100) DEFAULT NULL,
+  `payment_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `fee_payments`
+--
+
+INSERT INTO `fee_payments` (`id`, `fee_id`, `student_id`, `amount`, `payment_method`, `transaction_id`, `payment_date`) VALUES
+(2, 2, 6, 2.00, 'Cash', NULL, '2026-12-19 13:28:59'),
+(3, 3, 7, 200.00, 'Cash', NULL, '2026-12-19 13:37:34');
 
 -- --------------------------------------------------------
 
@@ -182,7 +231,8 @@ CREATE TABLE `students` (
 
 INSERT INTO `students` (`id`, `name`, `gender`, `email`, `phone`, `course`, `city`, `address`) VALUES
 (6, 'G.m Gohil', 'male', 'gohil.g.m9764@gmail.com', '1234567890', 'BCA', 'Rajkot', 'Munjka, Rajkot, Gujarat 360005'),
-(7, 'Gohil', 'male', 'gohil.g.m9764@gmail.com', '1234567890', 'BCA', 'Rajkot', 'Munjka, Rajkot, Gujarat 360005');
+(7, 'Gohil', 'male', 'gohil.g.m9764@gmail.com', '1234567890', 'BCA', 'Rajkot', 'Munjka, Rajkot, Gujarat 360005'),
+(8, 'BCA BCA', 'male', 'gohil.g.m9764@gmail.com', '1234567890', 'BCA', 'Rajkot', 'Munjka, Rajkot, Gujarat 360005');
 
 -- --------------------------------------------------------
 
@@ -247,6 +297,21 @@ ALTER TABLE `exam`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `fees`
+--
+ALTER TABLE `fees`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `student_id` (`student_id`);
+
+--
+-- Indexes for table `fee_payments`
+--
+ALTER TABLE `fee_payments`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fee_id` (`fee_id`),
+  ADD KEY `student_id` (`student_id`);
+
+--
 -- Indexes for table `homework`
 --
 ALTER TABLE `homework`
@@ -290,7 +355,7 @@ ALTER TABLE `timetable`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `attendance`
@@ -303,6 +368,18 @@ ALTER TABLE `attendance`
 --
 ALTER TABLE `exam`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `fees`
+--
+ALTER TABLE `fees`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `fee_payments`
+--
+ALTER TABLE `fee_payments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `homework`
@@ -326,7 +403,7 @@ ALTER TABLE `notice`
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `student_leave`
@@ -339,6 +416,23 @@ ALTER TABLE `student_leave`
 --
 ALTER TABLE `timetable`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `fees`
+--
+ALTER TABLE `fees`
+  ADD CONSTRAINT `fees_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `fee_payments`
+--
+ALTER TABLE `fee_payments`
+  ADD CONSTRAINT `fee_payments_ibfk_1` FOREIGN KEY (`fee_id`) REFERENCES `fees` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fee_payments_ibfk_2` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
