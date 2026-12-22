@@ -1,7 +1,6 @@
 
 <?php
-require  "./db.php";
-
+require  "./config/db.php";
 
 $err = [];
 
