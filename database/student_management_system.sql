@@ -24,6 +24,26 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `root_users`
+--
+
+CREATE TABLE `root_users` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `root_users`
+--
+
+INSERT INTO `root_users` (`id`, `username`, `email`, `password`) VALUES
+(1, 'admin', 'admin@school.com', 'admin@133');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `admins`
 --
 
