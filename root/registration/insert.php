@@ -5,6 +5,7 @@ require_once __DIR__ . "/../../config/db.php";
 $err = [];
 
     if($_SERVER["REQUEST_METHOD"] == "POST")
+        
         $username = trim($_POST["username"]);
         $email = trim($_POST["email"]);
         $password = trim($_POST["password"]);
@@ -29,8 +30,9 @@ $err = [];
             $sql = "INSERT INTO admins(username,email,password) VALUES('$username','$email','$password')";
             $data = mysqli_query($conn , $sql);
             if($data){
-                echo "yes";
-                echo "<a href='../user/index.'>admin</a>";
+                // echo "yes";
+                // echo "<a href='../user/index.'>admin</a>";
+                header("Location: http://localhost/Student-Management-System/root/admin_user/");
             }else{
                 echo "not";
             }
