@@ -22,16 +22,14 @@ $err = [];
 
         if(empty($password)){
             $err[]= "empty password";
-        }else if(strlen($password) > 4){
-            $err[] = "password 4 ";
-        }
+        }   
 
         if(empty($err)){
             $sql = "INSERT INTO admins(username,email,password) VALUES('$username','$email','$password')";
             $data = mysqli_query($conn , $sql);
             if($data){
                 // echo "yes";
-                // echo "<a href='../user/index.'>admin</a>";
+                // echo "<a href='#'>admin</a>";
                 header("Location: http://localhost/Student-Management-System/root/admin_user/");
             }else{
                 echo "not";
