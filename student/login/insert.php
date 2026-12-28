@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Display Errors or Success
     if (empty($err)) {
-        $sql = "INSERT INTO students(name,email,phone,course) VALUES('$name','$email','$phone' , '$course')";
+        $sql = "SELECT * FROM students WHERE name='$name' AND email='$email' AND phone='$phone' AND course='$course' ";
         $data = mysqli_query($conn , $sql);
         if($data){
             header("Location: http://localhost/Student-Management-System/student/user/");
