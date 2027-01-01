@@ -64,6 +64,30 @@ if ($selectedStudent) {
 </head>
 
 <body class="bg-gray-100 p-6">
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+
+            <div>
+
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#192840]">
+                    Attendance Management
+                </h1>
+
+                <p class="text-slate-500 mt-2">
+                    Admin / Attendance
+                </p>
+
+            </div>
+
+            <a href="../index.html"
+                class="bg-[#192840] hover:bg-[#293c59] text-white px-6 py-3 rounded-xl transition">
+
+                Dashboard
+
+            </a>
+
+        </header>
+
 
 <div class="max-w-6xl mx-auto">
 
